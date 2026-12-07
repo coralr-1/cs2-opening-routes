@@ -3,39 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>开局路线预测 · Mirage</title>
-  <meta name="description" content="用上一回合和本回合的出生位、装备、攻防与比分，推演 Major 选手开局 10 秒。">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="data.js?v=2"></script>
-  <script defer src="viewer.js?v=2"></script>
+  <title>CS2 全地图开局路线预测</title>
+  <meta name="description" content="用历史职业比赛训练和验证的 CS2 开局 10 秒路线预测。">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="data.js?v=3"></script>
+  <script defer src="viewer.js?v=3"></script>
 </head>
 <body>
   <main>
     <header>
-      <p class="match">PGL SINGAPORE MAJOR 2026 <span>／</span> MIRAGE</p>
-      <h1>开局路线预测</h1>
+      <div>
+        <p class="match" id="event">历史职业比赛</p>
+        <h1>CS2 开局路线预测</h1>
+      </div>
+      <label class="map-select" for="map-select">地图 <select id="map-select"></select></label>
     </header>
     <div class="workspace">
-      <section class="replay" aria-label="Mirage 路线预测与回放">
+      <section class="replay" aria-label="路线预测与实战对照">
         <div class="broadcast">
-          <div class="score-side"><i id="falcons-side"></i><span>Falcons</span><strong id="falcons-score"></strong></div>
+          <div class="score-side"><i id="side1"></i><span id="team1"></span><strong id="score1"></strong></div>
           <div class="round-select">
-            <label for="round">回合</label>
-            <select id="round"></select>
+            <label for="round">回合</label><select id="round"></select>
           </div>
-          <div class="score-side opposing"><strong id="thieves-score"></strong><span>100 Thieves</span><i id="thieves-side"></i></div>
+          <div class="score-side opposing"><strong id="score2"></strong><span id="team2"></span><i id="side2"></i></div>
         </div>
         <div class="map">
-          <canvas id="map" width="1152" height="756" aria-label="可跟随选手的 Mirage 俯视地图"></canvas>
+          <canvas id="map" width="1152" height="756" aria-label="实战雷达与走位轨迹"></canvas>
           <div class="stage-status"><span id="mode-label"></span><strong id="clock">+00.0 s</strong></div>
           <div class="legend" id="legend"></div>
-          <button type="button" class="camera" id="camera" aria-pressed="true">跟拍</button>
+          <div class="map-tools">
+            <button type="button" class="camera" id="floor" aria-pressed="false" hidden>下层雷达</button>
+            <button type="button" class="camera" id="camera" aria-pressed="false">跟拍</button>
+          </div>
         </div>
         <div class="controls">
           <div class="tabs" id="modes" aria-label="画面">
             <button type="button" value="previous" aria-pressed="false">上回合</button>
-            <button type="button" value="forecast" aria-pressed="false">开局预测</button>
-            <button type="button" value="compare" aria-pressed="true">实战对照</button>
+            <button type="button" value="forecast" aria-pressed="true">开局预测</button>
+            <button type="button" value="compare" aria-pressed="false">实战对照</button>
           </div>
           <div class="transport">
             <button type="button" id="play">播放</button>
@@ -46,20 +51,16 @@
       <aside class="details">
         <div id="rosters" aria-label="跟拍选手"></div>
         <div class="focus" id="focus"></div>
-        <div class="detail-block">
-          <h2>上回合</h2>
-          <p id="previous"></p>
-        </div>
+        <div class="detail-block"><h2>上回合</h2><p id="previous"></p></div>
         <div class="detail-block">
           <h2>预测条件</h2>
-          <p id="inputs"></p>
           <label class="toggle"><input id="use-context" type="checkbox" checked> 纳入上一回合</label>
         </div>
       </aside>
     </div>
     <footer>
-      <p id="benchmark"></p>
-      <p><a href="https://subtick.gg/pro/matches/falcons-vs-100-thieves-pgl-major-singapore-2026-2026-12-02/mirage">比赛回放</a> <a href="https://github.com/coralr-1/cs2-opening-routes">源码与方法</a></p>
+      <p id="benchmark" role="status"></p>
+      <p><a id="fixture" href="https://www.hltv.org/">样本比赛</a> <a href="evaluation.json">逐图评估</a> <a href="https://github.com/coralr-1/cs2-opening-routes">源码</a></p>
     </footer>
   </main>
 </body>

@@ -1,0 +1,294 @@
+{
+  "de_ancient": {
+    "name": "Ancient",
+    "chinese": "远古遗迹",
+    "image": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/images/radars/de_ancient_radar_psd.png",
+    "lower": null,
+    "overview": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/data/radar_info/de_ancient.txt",
+    "origin": [
+      -2953.0,
+      2164.0
+    ],
+    "scale": 5.0,
+    "layout": {
+      "CTSpawn": [
+        0.51,
+        0.17
+      ],
+      "TSpawn": [
+        0.485,
+        0.87
+      ],
+      "bombA": [
+        0.31,
+        0.25
+      ],
+      "bombB": [
+        0.8,
+        0.4
+      ]
+    }
+  },
+  "de_anubis": {
+    "name": "Anubis",
+    "chinese": "阿努比斯",
+    "image": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/images/radars/de_anubis_radar_psd.png",
+    "lower": null,
+    "overview": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/data/radar_info/de_anubis.txt",
+    "origin": [
+      -2796.0,
+      3328.0
+    ],
+    "scale": 5.22,
+    "layout": {
+      "CTSpawn": [
+        0.61,
+        0.22
+      ],
+      "TSpawn": [
+        0.58,
+        0.93
+      ]
+    }
+  },
+  "de_cache": {
+    "name": "Cache",
+    "chinese": "死城之谜",
+    "image": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/images/radars/de_cache_radar_psd.png",
+    "lower": null,
+    "overview": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/data/radar_info/de_cache.txt",
+    "origin": [
+      -2000.0,
+      3250.0
+    ],
+    "scale": 5.5,
+    "layout": {
+      "CTSpawn": [
+        0.09775,
+        0.473
+      ],
+      "TSpawn": [
+        0.887,
+        0.585
+      ],
+      "bombA": [
+        0.325,
+        0.26
+      ],
+      "bombB": [
+        0.345,
+        0.79
+      ]
+    }
+  },
+  "de_dust2": {
+    "name": "Dust II",
+    "chinese": "炙热沙城 II",
+    "image": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/images/radars/de_dust2_radar_psd.png",
+    "lower": null,
+    "overview": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/data/radar_info/de_dust2.txt",
+    "origin": [
+      -2476.0,
+      3239.0
+    ],
+    "scale": 4.4,
+    "layout": {
+      "CTSpawn": [
+        0.62,
+        0.21
+      ],
+      "TSpawn": [
+        0.39,
+        0.91
+      ],
+      "bombA": [
+        0.8,
+        0.16
+      ],
+      "bombB": [
+        0.21,
+        0.12
+      ]
+    }
+  },
+  "de_inferno": {
+    "name": "Inferno",
+    "chinese": "炼狱小镇",
+    "image": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/images/radars/de_inferno_radar_psd.png",
+    "lower": null,
+    "overview": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/data/radar_info/de_inferno.txt",
+    "origin": [
+      -2087.0,
+      3870.0
+    ],
+    "scale": 4.9,
+    "layout": {
+      "CTSpawn": [
+        0.9,
+        0.35
+      ],
+      "TSpawn": [
+        0.1,
+        0.67
+      ],
+      "bombA": [
+        0.81,
+        0.69
+      ],
+      "bombB": [
+        0.49,
+        0.22
+      ]
+    }
+  },
+  "de_mirage": {
+    "name": "Mirage",
+    "chinese": "荒漠迷城",
+    "image": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/images/radars/de_mirage_radar_psd.png",
+    "lower": null,
+    "overview": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/data/radar_info/de_mirage.txt",
+    "origin": [
+      -3230.0,
+      1713.0
+    ],
+    "scale": 5.0,
+    "layout": {
+      "CTSpawn": [
+        0.28,
+        0.7
+      ],
+      "TSpawn": [
+        0.87,
+        0.36
+      ],
+      "bombA": [
+        0.54,
+        0.76
+      ],
+      "bombB": [
+        0.23,
+        0.28
+      ]
+    }
+  },
+  "de_nuke": {
+    "name": "Nuke",
+    "chinese": "核子危机",
+    "image": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/images/radars/de_nuke_radar_psd.png",
+    "lower": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/images/radars/de_nuke_lower_radar_psd.png",
+    "overview": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/data/radar_info/de_nuke.txt",
+    "origin": [
+      -3453.0,
+      2887.0
+    ],
+    "scale": 7.0,
+    "layout": {
+      "CTSpawn": [
+        0.82,
+        0.45
+      ],
+      "TSpawn": [
+        0.19,
+        0.54
+      ],
+      "bombA": [
+        0.58,
+        0.48
+      ],
+      "bombB": [
+        0.58,
+        0.58
+      ]
+    }
+  },
+  "de_overpass": {
+    "name": "Overpass",
+    "chinese": "死亡游乐园",
+    "image": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/b9093dabbc01ddaf7907b17b6c734589f59be778/images/radars/de_overpass_radar_psd.png",
+    "lower": null,
+    "overview": "https://raw.githubusercontent.com/MurkyYT/cs2-map-icons/84adbb9dca5a44069c213a2da27305123ff8d621/data/radar_info/de_overpass.txt",
+    "origin": [
+      -4831.0,
+      1781.0
+    ],
+    "scale": 5.2,
+    "layout": {
+      "CTSpawn": [
+        0.49,
+        0.2
+      ],
+      "TSpawn": [
+        0.66,
+        0.93
+      ],
+      "bombA": [
+        0.55,
+        0.23
+      ],
+      "bombB": [
+        0.7,
+        0.31
+      ]
+    }
+  },
+  "de_train": {
+    "name": "Train",
+    "chinese": "列车停放站",
+    "image": "https://raw.githubusercontent.com/2mlml/cs2-radar-images/34df8bc70d47b64cb699091ef6b871cdcca22b59/de_train.png",
+    "lower": "https://raw.githubusercontent.com/2mlml/cs2-radar-images/34df8bc70d47b64cb699091ef6b871cdcca22b59/de_train_lower.png",
+    "overview": "https://raw.githubusercontent.com/2mlml/cs2-radar-images/34df8bc70d47b64cb699091ef6b871cdcca22b59/de_train.txt",
+    "origin": [
+      -2308.0,
+      2078.0
+    ],
+    "scale": 4.082077,
+    "layout": {
+      "CTSpawn": [
+        0.86,
+        0.77
+      ],
+      "TSpawn": [
+        0.12,
+        0.25
+      ],
+      "bombA": [
+        0.63,
+        0.49
+      ],
+      "bombB": [
+        0.52,
+        0.76
+      ]
+    }
+  },
+  "de_vertigo": {
+    "name": "Vertigo",
+    "chinese": "殒命大厦",
+    "image": "https://raw.githubusercontent.com/2mlml/cs2-radar-images/34df8bc70d47b64cb699091ef6b871cdcca22b59/de_vertigo.png",
+    "lower": "https://raw.githubusercontent.com/2mlml/cs2-radar-images/34df8bc70d47b64cb699091ef6b871cdcca22b59/de_vertigo_lower.png",
+    "overview": "https://raw.githubusercontent.com/2mlml/cs2-radar-images/34df8bc70d47b64cb699091ef6b871cdcca22b59/de_vertigo.txt",
+    "origin": [
+      -3168.0,
+      1762.0
+    ],
+    "scale": 4.0,
+    "layout": {
+      "CTSpawn": [
+        0.54,
+        0.25
+      ],
+      "TSpawn": [
+        0.2,
+        0.75
+      ],
+      "bombA": [
+        0.705,
+        0.585
+      ],
+      "bombB": [
+        0.222,
+        0.223
+      ]
+    }
+  }
+}

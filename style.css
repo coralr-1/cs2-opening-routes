@@ -14,7 +14,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(1392px, calc(100% - 44px)); margin: 21px auto 24px; }
-header { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 22px; margin-bottom: 17px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px 22px; margin-bottom: 17px; }
+.map-select { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; }
 .match { margin: 0; color: var(--muted); font-size: .73rem; font-weight: 650; letter-spacing: .11em; }
 .match span { color: #74838e; }
 h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.45rem); letter-spacing: .035em; }
@@ -46,10 +47,11 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 button:disabled, input:disabled { opacity: .46; cursor: default; }
 .map { position: relative; background: #17191b; }
 canvas { display: block; width: 100%; aspect-ratio: 1152 / 756; max-height: 68vh; object-fit: contain; }
-.stage-status, .legend, .camera { position: absolute; z-index: 1; background: #13191de8; border: 1px solid #596168; }
+.stage-status, .legend { position: absolute; z-index: 1; background: #13191de8; border: 1px solid #596168; }
+.map-tools { position: absolute; z-index: 1; top: 12px; right: 12px; display: flex; gap: 5px; }
 .stage-status { top: 12px; left: 12px; display: flex; gap: 13px; align-items: center; padding: 6px 9px; border-radius: 5px; font-size: .75rem; }
 .stage-status strong { font: 670 1rem ui-monospace, monospace; color: #fff; }
-.camera { top: 12px; right: 12px; }
+.camera { background: #13191de8; border-color: #596168; }
 .legend { bottom: 11px; left: 12px; display: flex; gap: 12px; flex-wrap: wrap; padding: 5px 8px; border-radius: 5px; color: #eff3f5; font-size: .72rem; }
 .legend span { display: flex; gap: 5px; align-items: center; }
 .legend i { display: inline-block; width: 19px; border-top: 2px solid var(--ct); }
@@ -94,9 +96,10 @@ footer a + a { margin-left: 9px; }
   .score-side { gap: 4px; font-size: .71rem; }
   .score-side strong { font-size: 1.17rem; }
   .round-select > label { display: none; }
-  .stage-status, .camera { top: 6px; }
+  .stage-status, .map-tools { top: 6px; }
   .stage-status, .legend { left: 6px; }
-  .camera { right: 6px; }
+  .map-tools { right: 6px; }
+  .map-tools button { font-size: .69rem; padding-inline: 5px; }
   .stage-status strong { font-size: .81rem; }
   .legend { bottom: 5px; gap: 6px; }
 }

@@ -1,41 +1,37 @@
-# CS2 开局路线预测 · Mirage
+# CS2 全地图开局路线预测
 
-[在线演示](https://coralr-1.github.io/cs2-opening-routes/) · [新加坡 Major 比赛回放](https://subtick.gg/pro/matches/falcons-vs-100-thieves-pgl-major-singapore-2026-2026-12-02/mirage) · [PGL 转播技术预告](https://x.com/pglesports/status/2128006344867479562)
+[地图演示](https://coralr-1.github.io/cs2-opening-routes/) · [测试报告与文件校验](evaluation.json) · [历史数据版本](https://github.com/weyoung-open-lab/cs2-s-tier-demos/releases/tag/clean-v1)
 
-PGL 的预告展示了跟随选手的镜头和沿选手脚下延伸的路线。这个演示用带高差的俯视地图表现同样的跟拍与描线，并叠加一份开局走位预测。
+覆盖历史库里的 **Ancient、Anubis、Cache、Dust II、Inferno、Mirage、Nuke、Overpass、Train 和 Vertigo**。每张图有独立的路线模型和保留测试集，网页展示对应测试集里的一场样本。数据来自 `clean-v1` 历史职业比赛 Demo。
 
-## 怎么看
+## 地图和操作
 
-- 打开第 13 回合，点选 NiKo，播放后看镜头跟着实线移动。虚线在冻结时间结束时就已出现。
-- 切到第 10 回合，在「开局预测」里切换「纳入上一回合」，观察同一组出生位下候选路线的变化。
-- 「上回合」播放上一局的实际开局。切换全图可同时观察双方。全场 Mirage 24 个回合都可选。
+- 从右上角选地图。全图和跟拍都使用 Valve 的雷达贴图及游戏世界坐标。
+- **开局预测**从冻结结束时的位置推演未来 10 秒。**上回合**显示开局时已经结束的比赛记录。点 **实战对照** 才加载该样本本回合的真实轨迹，实线随着时间显示。
+- Nuke、Train 和 Vertigo 可以切换上下层雷达。历史轨迹模型使用 XY 坐标，上下层共用平面投影。
+- 雷达图链接到固定版本的公开 Valve 资源提取镜像。历史比赛版本和可用雷达的版本可能有地图细节差异。暗底网格是贴图加载失败时的备用图。[主雷达镜像](https://github.com/MurkyYT/cs2-map-icons) · [Train 与 Vertigo 雷达镜像](https://github.com/2mlml/cs2-radar-images)
 
-## 模型用到什么
+## 数据时间线
 
-- **当前回合**使用十名选手的出生位置、面向、双方出生阵形、选手和战队身份、攻防、比分、半场进度、装备值、护甲与头盔。真实回放的装备值按冻结结束时的背包装备和护甲估算。
-- **上一回合**使用各人的开局走位、击杀、存活、装备、双方开局阵形、胜方、下包和结局。半场换边单独编码。当前回合后续轨迹仅用于评估和回放。
-- **路线生成**先用历史轨迹构建攻防各 32 个路线类别，再训练模型按输入给类别排序，从靠近本次出生点的历史模板取出候选路线。页面显示的权重用于排序，结果是每位选手各自的候选走位。
+1. **数据版本固定。** `clean-v1` 发布于 2026 年 11 月 24 日 04:53 UTC。训练前核对源表与轨迹文件的 SHA-256。完整回合前序比分以已有胜负重算；有缺失或比分推补的地图排除。
+2. **按赛事先后切分。** 每张图分别用早期赛事拟合路线原型和模型，用后续赛事选权重，再用更晚的比赛测试。三组的比赛 ID 互斥。常见地图以 E63 为验证，E64–E65 为测试。Overpass、Train 和 Vertigo 按各自最后出现的历史赛事设置切分。
+3. **预测只读开局文件。** 当前输入包括十名选手的出生位置、面向、身份、攻防、装备值、护甲、头盔与已完成回合比分。上回合输入只来自同一张图已经结束的相邻回合，包括早期走位、胜负、下包、击杀与存活。用于展示的队名独立读取。
+4. **先锁定预测，再评分。** 开局输入、模型与模板、预测和真值分别存放。推理只打开权重、模板和开局文件，并写下预测哈希；评分验证哈希后才读取真实路线。测试轨迹不参与路线库、权重选择和训练。
+5. **同一个模型对比两组输入。** 测试时对同一冻结快照分别保留或屏蔽上回合条件。误差按仍存活选手的 1–10 秒二维位置距离计算，单位为游戏坐标单位。
 
-## 用真实比赛验证
+每张图的事件、比赛名单、训练/验证样本数、测试误差和预测哈希见 [evaluation.json](evaluation.json)。网页的候选权重用于排列路线。
 
-训练前排除了目标赛事。训练集和验证集按赛事划分，使用相同模型结构对比有无上一回合输入。测试在 **2026 年 12 月 2 日 Falcons vs 100 Thieves 的 Mirage** 上进行，首回合因没有上一回合而排除。
+## 复现
 
-| 输入 | 第 1–10 秒平均位置误差 | 第 10 秒终点误差 |
-| --- | ---: | ---: |
-| 仅本回合开局 | 393.0 | 791.3 |
-| 加入上一回合 | 379.0 | 740.4 |
-
-误差按仍存活选手的二维位置直线距离计算，单位为游戏坐标单位。这是同一张图的 23 个回合，加入上一回合后有 14 个回合的平均位置误差下降。
-
-## 本地复现
-
-网页加载预计算的 24 个回合，下载后可双击 `index.html` 离线查看。训练和推理使用创作者本地 CS2 项目的清洗表、轨迹、地图格子和训练产物。其余 Python 依赖是 NumPy、pandas、PyArrow、PyTorch 和 scikit-learn。
+使用 Python 环境中的 NumPy、pandas、PyArrow、PyTorch 和 scikit-learn。本地路径 `~/cs2sim/data/clean` 放置已校验的 `clean-v1` 资源。
 
 ```bash
-python reproduction/context_routes.py \
-  --sim ~/cs2sim \
-  --cache /tmp/singapore-demo-cache \
-  --artifacts ./local-model
+MODEL_DIR=./historical-models
+python reproduction/context_routes.py --artifacts "$MODEL_DIR" --stage fit
+python reproduction/context_routes.py --artifacts "$MODEL_DIR" --stage prepare
+python reproduction/context_routes.py --artifacts "$MODEL_DIR" --stage forecast
+python reproduction/context_routes.py --artifacts "$MODEL_DIR" --stage score
+python reproduction/export_site.py --artifacts "$MODEL_DIR"
 ```
 
-加上 `--reuse-model` 可使用上一次保存的权重与路线库重新推理、评分和导出网页数据。已有预测实例也可通过 `predict(snapshot, previous, ...)` 接入冻结时刻的数据。
+加 `--map de_mirage` 可对单张地图运行训练、准备、推理或评分。网页导出需要十张图的产物。
