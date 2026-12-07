@@ -3,49 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CS2 开局路线 · Mirage</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="data.js"></script>
-  <script defer src="viewer.js"></script>
+  <title>开局路线预测 · Mirage</title>
+  <meta name="description" content="用上一回合和本回合的出生位、装备、攻防与比分，推演 Major 选手开局 10 秒。">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="data.js?v=2"></script>
+  <script defer src="viewer.js?v=2"></script>
 </head>
 <body>
   <main>
     <header>
-      <p class="match">PGL 新加坡 Major · Falcons vs 100 Thieves</p>
-      <h1>开局 8 秒，选手会往哪走？</h1>
+      <p class="match">PGL SINGAPORE MAJOR 2026 <span>／</span> MIRAGE</p>
+      <h1>开局路线预测</h1>
     </header>
     <div class="workspace">
-      <section class="replay" aria-label="Mirage 路线回放">
-        <div class="toolbar">
-          <div class="group" id="rounds" aria-label="回合">
-            <button type="button" value="1" aria-pressed="true">第 1 回合</button>
-            <button type="button" value="13" aria-pressed="false">第 13 回合</button>
+      <section class="replay" aria-label="Mirage 路线预测与回放">
+        <div class="broadcast">
+          <div class="score-side"><i id="falcons-side"></i><span>Falcons</span><strong id="falcons-score"></strong></div>
+          <div class="round-select">
+            <label for="round">回合</label>
+            <select id="round"></select>
           </div>
-          <div class="group" id="modes" aria-label="路线模式">
-            <button type="button" value="trace" aria-pressed="false">真实描线</button>
-            <button type="button" value="predict" aria-pressed="false">开局预测</button>
-            <button type="button" value="compare" aria-pressed="true">叠图对照</button>
-          </div>
+          <div class="score-side opposing"><strong id="thieves-score"></strong><span>100 Thieves</span><i id="thieves-side"></i></div>
         </div>
         <div class="map">
-          <canvas id="map" width="1000" height="850" aria-label="Mirage 路线地图，蓝色为 CT，橙色为 T"></canvas>
-          <span class="time" id="clock">+0.0 s</span>
+          <canvas id="map" width="1152" height="756" aria-label="可跟随选手的 Mirage 俯视地图"></canvas>
+          <div class="stage-status"><span id="mode-label"></span><strong id="clock">+00.0 s</strong></div>
+          <div class="legend" id="legend"></div>
+          <button type="button" class="camera" id="camera" aria-pressed="true">跟拍</button>
         </div>
-        <div class="transport">
-          <button type="button" id="play">播放</button>
-          <input type="range" id="timeline" aria-label="冻结时间结束后秒数" min="0" max="8" value="0" step="0.05">
+        <div class="controls">
+          <div class="tabs" id="modes" aria-label="画面">
+            <button type="button" value="previous" aria-pressed="false">上回合</button>
+            <button type="button" value="forecast" aria-pressed="false">开局预测</button>
+            <button type="button" value="compare" aria-pressed="true">实战对照</button>
+          </div>
+          <div class="transport">
+            <button type="button" id="play">播放</button>
+            <input id="timeline" type="range" min="0" max="10" value="0" step="0.05" aria-label="冻结时间结束后秒数">
+          </div>
         </div>
       </section>
-      <aside>
-        <div class="key">
-          <p><i class="solid"></i> 真实路线 · 随时间揭晓</p>
-          <p><i class="dashed"></i> 预测路线 · 开局给出</p>
+      <aside class="details">
+        <div id="rosters" aria-label="跟拍选手"></div>
+        <div class="focus" id="focus"></div>
+        <div class="detail-block">
+          <h2>上回合</h2>
+          <p id="previous"></p>
         </div>
-        <div id="players" aria-label="点击选手突出路线"></div>
-        <p id="method"></p>
-        <p class="source"><a href="https://subtick.gg/pro/matches/falcons-vs-100-thieves-pgl-major-singapore-2026-2026-12-02/mirage">比赛回放来源</a></p>
+        <div class="detail-block">
+          <h2>预测条件</h2>
+          <p id="inputs"></p>
+          <label class="toggle"><input id="use-context" type="checkbox" checked> 纳入上一回合</label>
+        </div>
       </aside>
     </div>
+    <footer>
+      <p id="benchmark"></p>
+      <p><a href="https://subtick.gg/pro/matches/falcons-vs-100-thieves-pgl-major-singapore-2026-2026-12-02/mirage">比赛回放</a> <a href="https://github.com/coralr-1/cs2-opening-routes">源码与方法</a></p>
+    </footer>
   </main>
 </body>
 </html>
